@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  html.dark {
+    --de-canvas-bg: #070c1b;
+    --de-canvas-glow: radial-gradient(
+        ellipse 85% 48% at 50% -10%,
+        rgba(37, 99, 235, 0.16),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 88% 12%,
+        rgba(79, 70, 229, 0.12),
+        transparent 65%
+      );
+    --de-surface-bg: #0e162c;
+    --de-surface-soft: rgba(14, 22, 44, 0.82);
+    --de-surface-muted: #162241;
+    --de-recessed-bg: #080f22;
+    --de-header-bg: rgba(7, 12, 27, 0.86);
+    --de-border-color: #1d2a4b;
+    --de-border-strong: #2b3c66;
+    --de-card-shadow: 0 20px 40px -24px rgba(2, 6, 23, 0.85);
+  }
+
+  html.light {
+    --de-canvas-bg: #eff4fb;
+    --de-canvas-glow: radial-gradient(
+        ellipse 85% 48% at 50% -10%,
+        rgba(37, 99, 235, 0.1),
+        transparent 70%
+      ),
+      radial-gradient(
+        ellipse 60% 40% at 88% 12%,
+        rgba(14, 165, 233, 0.08),
+        transparent 65%
+      );
+    --de-surface-bg: #ffffff;
+    --de-surface-soft: rgba(255, 255, 255, 0.94);
+    --de-surface-muted: #e6eef9;
+    --de-recessed-bg: #f8fafd;
+    --de-header-bg: rgba(255, 255, 255, 0.88);
+    --de-border-color: #d6e1f0;
+    --de-border-strong: #c2d1e5;
+    --de-card-shadow: 0 12px 30px -12px rgba(15, 23, 42, 0.08);
+  }
+
+  html {
+    font-family: "Inter", system-ui, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--de-canvas-bg);
+    background-image: var(--de-canvas-glow);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+/* ============================================================================
+ * Dark Mode (Refined Midnight Sapphire) Palette Enhancements
+ * ========================================================================== */
+html.dark body,
+html.dark .min-h-screen.bg-slate-950 {
+  background-color: var(--de-canvas-bg);
+  background-image: var(--de-canvas-glow);
+  background-attachment: fixed;
+}
+
+html.dark header.bg-slate-950\/85 {
+  background-color: var(--de-header-bg);
+  border-color: var(--de-border-color);
+}
+
+html.dark .bg-slate-900,
+html.dark .bg-slate-900\/95,
+html.dark .bg-slate-900\/90,
+html.dark .bg-slate-900\/80,
+html.dark .bg-slate-900\/70,
+html.dark .bg-slate-900\/60,
+html.dark .bg-slate-900\/50,
+html.dark .bg-slate-900\/40 {
+  background-color: var(--de-surface-soft);
+}
+
+html.dark .bg-slate-800,
+html.dark .bg-slate-800\/80 {
+  background-color: var(--de-surface-muted);
+}
+
+html.dark .border-slate-800,
+html.dark .border-slate-800\/80,
+html.dark .border-slate-800\/90 {
+  border-color: var(--de-border-color);
+}
+
+html.dark .border-slate-700 {
+  border-color: var(--de-border-strong);
+}
+
+/* ============================================================================
+ * Light Mode (Cool Pearl Mist & Crisp White) Theme Overrides
+ * ========================================================================== */
+html.light body,
+html.light .min-h-screen.bg-slate-950 {
+  background-color: var(--de-canvas-bg);
+  background-image: var(--de-canvas-glow);
+  background-attachment: fixed;
+  color: #0f172a;
+}
+
+html.light header.bg-slate-950\/85 {
+  background-color: var(--de-header-bg);
+  border-color: var(--de-border-color);
+  box-shadow: 0 4px 20px -12px rgba(15, 23, 42, 0.12);
+}
+
+html.light .bg-slate-950:not(.min-h-screen),
+html.light .bg-slate-950\/90,
+html.light .bg-slate-950\/85,
+html.light .bg-slate-950\/80,
+html.light .bg-slate-950\/75,
+html.light .bg-slate-950\/70,
+html.light .bg-slate-950\/60,
+html.light .bg-slate-950\/50 {
+  background-color: var(--de-recessed-bg);
+}
+
+html.light .bg-slate-900,
+html.light .bg-slate-900\/95,
+html.light .bg-slate-900\/90,
+html.light .bg-slate-900\/80,
+html.light .bg-slate-900\/70,
+html.light .bg-slate-900\/60,
+html.light .bg-slate-900\/50,
+html.light .bg-slate-900\/40 {
+  background-color: var(--de-surface-soft);
+  box-shadow: var(--de-card-shadow);
+}
+
+html.light .bg-slate-800,
+html.light .bg-slate-800\/80 {
+  background-color: var(--de-surface-muted);
+}
+
+html.light .bg-slate-700 {
+  background-color: #cbd5e1;
+}
+
+html.light .hover\:bg-slate-900:hover,
+html.light .hover\:bg-slate-800:hover,
+html.light .hover\:bg-slate-800\/80:hover {
+  background-color: #e2eaf6;
+}
+
+/* Gradient Banners in Light Mode */
+html.light .from-slate-950 {
+  --tw-gradient-from: #e6effe var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(230 239 254 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+html.light .from-slate-900 {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+
+html.light .via-slate-900 {
+  --tw-gradient-to: rgb(248 251 255 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #f8fbff var(--tw-gradient-via-position),
+    var(--tw-gradient-to);
+}
+
+html.light .to-blue-950\/40 {
+  --tw-gradient-to: rgb(219 234 254 / 0.72) var(--tw-gradient-to-position);
+}
+
+html.light .to-amber-950\/20 {
+  --tw-gradient-to: rgb(254 243 199 / 0.7) var(--tw-gradient-to-position);
+}
+
+/* Borders & Dividers in Light Mode */
+html.light .border-slate-800,
+html.light .border-slate-800\/80,
+html.light .border-slate-800\/90 {
+  border-color: var(--de-border-color);
+}
+
+html.light .border-slate-700,
+html.light .border-slate-600 {
+  border-color: var(--de-border-strong);
+}
+
+html.light .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--de-border-color);
+}
+
+/* Typography & Contrast in Light Mode */
+html.light .text-white {
+  color: #0f172a;
+}
+
+/* Keep white text crisp on solid colored buttons, pills, chat bubbles, and logo badges */
+html.light .bg-blue-600.text-white,
+html.light .bg-blue-500.text-white,
+html.light .bg-indigo-600.text-white,
+html.light .bg-indigo-500.text-white,
+html.light .bg-emerald-600.text-white,
+html.light .bg-emerald-500.text-white,
+html.light .bg-rose-600.text-white,
+html.light .bg-rose-500.text-white,
+html.light .bg-amber-600.text-white,
+html.light .from-blue-600.text-white,
+html.light .from-blue-500.text-white,
+html.light .from-blue-500 .text-white,
+html.light .from-blue-600 .text-white,
+html.light .bg-blue-600 .text-white {
+  color: #ffffff;
+}
+
+html.light .text-slate-100 {
+  color: #0f172a;
+}
+
+html.light .text-slate-200 {
+  color: #1e293b;
+}
+
+html.light .text-slate-300 {
+  color: #334155;
+}
+
+html.light .text-slate-400 {
+  color: #475569;
+}
+
+html.light .text-slate-500 {
+  color: #64748b;
+}
+
+html.light .hover\:text-white:hover {
+  color: #0f172a;
+}
+
+html.light .bg-blue-600.hover\:text-white:hover,
+html.light .bg-indigo-600.hover\:text-white:hover,
+html.light .bg-rose-600.hover\:text-white:hover {
+  color: #ffffff;
+}
+
+html.light .placeholder-slate-500::placeholder {
+  color: #94a3b8;
+}
+
+/* Accent Text Contrast in Light Mode */
+html.light .text-blue-300,
+html.light .text-blue-400 {
+  color: #1d4ed8;
+}
+
+html.light .text-indigo-200,
+html.light .text-indigo-300,
+html.light .text-indigo-400 {
+  color: #4338ca;
+}
+
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857;
+}
+
+html.light .text-amber-100,
+html.light .text-amber-200,
+html.light .text-amber-200\/90,
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #b45309;
+}
+
+html.light .text-rose-300,
+html.light .text-rose-400 {
+  color: #be123c;
+}
+
+/* Frosted Photo Pills over Vehicle Cards remain crisp in Light Mode */
+html.light .aspect-\[16\/10\] .bg-slate-950\/80,
+html.light .aspect-\[16\/10\] .bg-slate-950\/75,
+html.light .aspect-\[16\/10\] .bg-emerald-500\/15,
+html.light .aspect-\[16\/10\] .bg-amber-500\/15,
+html.light .aspect-\[16\/10\] .bg-rose-500\/15,
+html.light .aspect-\[16\/10\] .bg-slate-800,
+html.light .aspect-video .bg-slate-950\/80,
+html.light .aspect-video .bg-slate-950\/75 {
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+
+html.light .aspect-\[16\/10\] .bg-slate-950\/80,
+html.light .aspect-\[16\/10\] .bg-slate-950\/75,
+html.light .aspect-video .bg-slate-950\/80,
+html.light .aspect-video .bg-slate-950\/75 {
+  color: #0f172a;
+}
+
+/* Recharts Tooltips & Grid Readability */
+html.light .recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+  border-radius: 0.75rem;
+}
+
+html.dark .recharts-default-tooltip {
+  background-color: #0e162c !important;
+  border-color: #2b3c66 !important;
+  color: #f8fafc !important;
+  border-radius: 0.75rem;
+}
